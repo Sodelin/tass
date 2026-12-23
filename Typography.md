@@ -1,10 +1,10 @@
 # TASS typography lab 0.2
 
-Windows x86-64 and Lean 4.33.1. Use a fresh output directory. Discard partial outputs on failure. Use only local fonts licensed for the intended use. No font or media assets are included.
+See [Limits.md](Limits.md) for the GMP dependency, file mode and boundary tests. Windows x86-64 and Lean 4.33.1. Use a fresh output directory. Discard partial outputs on failure. Use only local fonts licensed for the intended use. No font or media assets are included.
 
 ```powershell
 gcc -std=c17 -Wall -Wextra -Werror -O3 -static -s -municode type.c -lgdi32 -o type213.exe
-gcc -std=c17 -Wall -Wextra -Werror -O3 -static -s area.c -o area.exe
+gcc -std=c17 -Wall -Wextra -Werror -O3 -static -s area.c -lgmp -o area.exe
 gcc -std=c17 -Wall -Wextra -Werror -O3 -static -s inventory.c -o inventory.exe
 .\type213.exe "I almost said it." almost drift.svg Drift.lean
 .\type213.exe --peak "I almost said it." almost raised.svg Raised.lean
@@ -26,4 +26,4 @@ Lean checks equality of supplied integer cross products. Tests should include a 
 
 ## Inventory
 
-Use trusted UTF-8 v4+ ASS with standard event field order, simple style names, no BOM on dialogue rows and short lines. Every Dialogue record gets an entry. Positive lowercase kf tags are summed in centiseconds across each cue. Other karaoke tags, unmarked singing, missing source events, audible boundaries and visual legibility remain unverified. Style and placement hints overinclude dialogue. Surface rows represent objects and may repeat a sign. For a negative control change a single kf value by one tick and require a failing inventory status and a rejected Lean equality. Check row and theorem counts before drawing conclusions. The proof covers supplied sums and durations. It does not establish parser completeness or a DMD minimum.
+Use trusted UTF-8 v4+ ASS with standard event field order, simple style names, no BOM on dialogue rows and one-digit hours. Every Dialogue record gets an entry. Positive lowercase kf tags are summed in centiseconds across each cue. Other karaoke tags, unmarked singing, missing source events, audible boundaries and visual legibility remain unverified. Style and placement hints overinclude dialogue. Surface rows represent objects and may repeat a sign. For a negative control change a single kf value by one tick and require a failing inventory status and a rejected Lean equality. Check row and theorem counts before drawing conclusions. The proof covers supplied sums and durations. It does not establish parser completeness or a DMD minimum.
